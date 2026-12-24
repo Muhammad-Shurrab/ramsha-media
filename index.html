@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>رمشة ميديا | وكالة محتوى وترويج ومواقع</title>
+    <meta name="description" content="رمشة ميديا وكالة محتوى رقمي: مونتاج فيديو وريلز، بوستات وكاروسيل، ترويج، وبناء مواقع إلكترونية. اطلب خدمة واحدة أو باقة كاملة." />
+    <meta name="theme-color" content="#F6FBFB" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar" />
+    <meta property="og:title" content="رمشة ميديا | وكالة محتوى وترويج ومواقع" />
+    <meta property="og:description" content="مونتاج، بوستات، كاروسيل، ترويج، ومواقع إلكترونية. خدمة واحدة أو باقة كاملة." />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      /* Loader: lives in the HTML so the logo moves before any JavaScript arrives. */
+      html { background: #fbfdfd; }
+      #loader {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background:
+          radial-gradient(60vmax 50vmax at 85% 10%, #dcf3f0 0, transparent 70%),
+          radial-gradient(55vmax 50vmax at 10% 90%, #ffeadf 0, transparent 70%),
+          #fbfdfd;
+        clip-path: inset(0 0 0 0);
+        animation: loader-failsafe 0s 9s forwards;
+      }
+      #loader svg { width: min(330px, 74vw); height: auto; overflow: visible; }
+      #loader .ra { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ra-draw .5s cubic-bezier(.77,0,.175,1) .05s forwards; }
+      /* The eye opens, blinks once, then makes room for the name. */
+      #loader .lid, #loader .pupil { transform-box: view-box; transform-origin: 0 0; }
+      #loader .lid { opacity: 0; transform: scaleY(-1); animation: lid-wake .8s cubic-bezier(.5,0,.2,1) .46s forwards; }
+      #loader .pupil { transform: scaleY(0); animation: pupil-wake .8s cubic-bezier(.5,0,.2,1) .46s forwards; }
+      #loader .mark { transform: translateX(-103px); animation: mark-shift .5s cubic-bezier(.77,0,.175,1) 1.04s forwards; }
+      #loader .word { clip-path: inset(-10% 0 -10% 102%); animation: word-show .52s cubic-bezier(.5,0,.175,1) 1.36s forwards; }
+      #loader.leaving { pointer-events: none; clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.77,0,.175,1); }
+      #loader.leaving svg { transform: translateY(-70px); transition: transform .7s cubic-bezier(.77,0,.175,1); }
+      @keyframes ra-draw { to { stroke-dashoffset: 0; } }
+      @keyframes lid-wake { 0% { opacity: 1; transform: scaleY(-1); } 36%, 48% { opacity: 1; transform: none; } 64%, 70% { opacity: 1; transform: scaleY(-1); } 100% { opacity: 1; transform: none; } }
+      @keyframes pupil-wake { 0%, 8% { transform: scaleY(0); } 36%, 50% { transform: none; } 61%, 74% { transform: scaleY(0); } 100% { transform: none; } }
+      @keyframes mark-shift { to { transform: none; } }
+      @keyframes word-show { to { clip-path: inset(-10% 0 -10% 0); } }
+      @keyframes loader-failsafe { to { visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        #loader .ra, #loader .lid, #loader .pupil, #loader .mark, #loader .word { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; clip-path: none; }
+        #loader.leaving { clip-path: none; opacity: 0; transition: opacity .25s ease; }
+        #loader.leaving svg { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="brand-word" viewBox="10 -232 721 306"><path d="M83.3 -11.2Q68.8 -11.2 55.5 -15Q42.3 -18.7 32 -26.5Q21.8 -34.2 15.9 -45.7Q10 -57.2 10 -72.5Q10 -89.7 17.9 -103.1Q25.8 -116.5 39.8 -125.4Q53.8 -134.2 72.5 -139Q91.3 -143.7 113 -144.2L113.8 -101.7Q99.5 -101.5 88.4 -99.4Q77.3 -97.2 69.4 -93.4Q61.5 -89.5 57.5 -84.1Q53.5 -78.7 53.5 -72.2Q53.5 -66.5 56.8 -62.2Q60 -58 66.6 -55.9Q73.3 -53.7 82.8 -53.7Q91.8 -53.7 99.5 -55.7Q107.3 -57.7 114.5 -61.2L134.8 -23.7Q123 -17.5 109.8 -14.4Q96.5 -11.2 83.3 -11.2ZM176.5 0Q155.5 0 140.5 -8.5Q125.5 -17 117.5 -33.1Q109.5 -49.2 109.5 -71.5L109.5 -152.2L153 -152.2L153 -71.5Q153 -63.2 154.9 -58.7Q156.8 -54.2 161.9 -52.4Q167 -50.5 176.5 -50.5L185.3 -50.5L185.3 0ZM185.3 0L185.3 -50.5Q187.3 -50.5 188.8 -43.6Q190.3 -36.7 190.3 -25.5Q190.3 -14 188.8 -7Q187.3 0 185.3 0ZM100.5 -173.7Q92.3 -173.7 86.9 -179Q81.5 -184.2 81.5 -192.5Q81.5 -201 86.9 -206.4Q92.3 -211.7 100.5 -211.7Q109 -211.7 114.3 -206.4Q119.5 -201 119.5 -192.5Q119.5 -184.2 114.3 -179Q109 -173.7 100.5 -173.7ZM57 -173.7Q48.8 -173.7 43.4 -179Q38 -184.2 38 -192.5Q38 -201 43.4 -206.4Q48.8 -211.7 57 -211.7Q65.5 -211.7 70.9 -206.4Q76.3 -201 76.3 -192.5Q76.3 -184.2 70.9 -179Q65.5 -173.7 57 -173.7ZM456.5 0Q435.5 0 420.5 -8.5Q405.5 -17 397.5 -33.1Q389.5 -49.2 389.5 -71.5L433 -71.5Q433 -63.2 435 -58.7Q437 -54.2 442 -52.4Q447 -50.5 456.5 -50.5L465.3 -50.5L465.3 0ZM185.3 0Q183 0 181.6 -7Q180.3 -14 180.3 -25.5Q180.3 -36.7 181.6 -43.6Q183 -50.5 185.3 -50.5ZM378 0Q364.8 0 352.6 -6.1Q340.5 -12.2 332.5 -25.2Q324.5 -38.2 323.8 -58.2L348 -69.7Q348.3 -59.5 354.8 -54.1Q361.3 -48.7 368.8 -48.7Q376.8 -48.7 383.1 -54.4Q389.5 -60 389.5 -71.5L389.5 -131.2L433 -131.2L433 -62.5Q433 -41 425 -27.1Q417 -13.2 404.5 -6.6Q392 0 378 0ZM185.3 0L185.3 -50.5L199.3 -50.5Q209 -50.5 214 -52.4Q219 -54.2 221 -58.7Q223 -63.2 223 -71.5L223 -106.7L266.3 -106.7L266.3 -71.5Q266.3 -49.2 258.3 -33.1Q250.3 -17 235.4 -8.5Q220.5 0 199.3 0ZM295 0Q281.8 0 269.6 -6.1Q257.5 -12.2 249.4 -25.2Q241.3 -38.2 240.5 -58.2L264.8 -69.7Q265.3 -59.5 271.8 -54.1Q278.3 -48.7 285.8 -48.7Q293.8 -48.7 300.1 -54.4Q306.5 -60 306.5 -71.5L306.5 -119L350 -119L350 -62.5Q350 -41 342 -27.1Q334 -13.2 321.5 -6.6Q309 0 295 0ZM465.3 0L465.3 -50.5Q467.5 -50.5 468.9 -43.6Q470.3 -36.7 470.3 -25.5Q470.3 -14 468.9 -7Q467.5 0 465.3 0ZM328.3 -230Q336.3 -230 341.4 -224.9Q346.5 -219.7 346.5 -212Q346.5 -203.7 341.4 -198.6Q336.3 -193.5 328.3 -193.5Q320.3 -193.5 315 -198.6Q309.8 -203.7 309.8 -212Q309.8 -219.7 315 -224.9Q320.3 -230 328.3 -230ZM350 -191.7Q358.3 -191.7 363.6 -186.5Q369 -181.2 369 -173Q369 -164.7 363.6 -159.2Q358.3 -153.7 350 -153.7Q341.8 -153.7 336.4 -159.2Q331 -164.7 331 -173Q331 -181.2 336.4 -186.5Q341.8 -191.7 350 -191.7ZM306.5 -191.7Q314.8 -191.7 320.3 -186.5Q325.8 -181.2 325.8 -173Q325.8 -164.7 320.3 -159.2Q314.8 -153.7 306.5 -153.7Q298.3 -153.7 292.9 -159.2Q287.5 -164.7 287.5 -173Q287.5 -181.2 292.9 -186.5Q298.3 -191.7 306.5 -191.7ZM465.3 0L465.3 -50.5Q475.3 -50.5 482.4 -53.2Q489.5 -56 495.8 -62.4Q502 -68.7 509 -79Q515.5 -88 523 -97.2Q530.5 -106.5 539.8 -114.4Q549 -122.2 560.4 -127Q571.8 -131.7 586.3 -131.7Q600.5 -131.7 611.8 -125.7Q623 -119.7 630.9 -109.1Q638.8 -98.5 642.9 -84Q647 -69.5 647 -52.2Q647 -37.7 643.5 -21.6Q640 -5.5 633.8 8L591.8 -8.7Q597.5 -18.7 600.5 -29.9Q603.5 -41 603.5 -52.2Q603.5 -67.7 598.8 -74.9Q594 -82 585.5 -82Q579.8 -82 573.1 -78.4Q566.5 -74.7 559.3 -67.5Q552 -60.2 544 -49Q532 -31.7 520.4 -21Q508.8 -10.2 495.6 -5.1Q482.5 0 465.3 0ZM631.3 -42.5L633.8 8Q608 9.5 589.1 7.6Q570.3 5.8 556.1 1Q542 -3.7 531 -11.2Q520 -18.7 510.5 -28.7L538.8 -58.5Q547 -50 559.4 -46.1Q571.8 -42.2 589.5 -41.7Q607.3 -41.2 631.3 -42.5ZM465.3 0Q463 0 461.6 -7Q460.3 -14 460.3 -25.5Q460.3 -36.7 461.6 -43.6Q463 -50.5 465.3 -50.5ZM654 24.3Q667 23.8 674.1 21.3Q681.3 18.8 684.1 14.1Q687 9.5 687 2.5L687 -131.2L730.5 -131.2L730.5 2.5Q730.5 23 722.1 38.3Q713.8 53.5 698.5 62.3Q683.3 71 662 72.3Z"/></symbol>
+      <symbol id="brand-sub" viewBox="20 -232 559 306"><path d="M47.8 0L47.8 -32.7L77.5 -32.7L77.5 0ZM19.8 0L19.8 -208L48.3 -208L48.3 0ZM77.5 0L77.5 -32.7Q80 -32.7 81.3 -28.2Q82.5 -23.7 82.5 -16.5Q82.5 -9 81.3 -4.5Q80 0 77.5 0ZM113.3 -122.5L141.8 -122.5L141.8 0L77.5 0L77.5 -32.7L113.3 -32.7ZM77.5 0Q74.8 0 73.6 -4.5Q72.5 -9 72.5 -16.7Q72.5 -24 73.6 -28.4Q74.8 -32.7 77.5 -32.7ZM135.3 60.8Q128.5 60.8 124 56.1Q119.5 51.5 119.5 44.8Q119.5 37.8 124 33.4Q128.5 29 135.3 29Q142.3 29 146.8 33.4Q151.3 37.8 151.3 44.8Q151.3 51.5 146.8 56.1Q142.3 60.8 135.3 60.8ZM98.5 60.8Q91.5 60.8 87 56.1Q82.5 51.5 82.5 44.8Q82.5 37.8 87 33.4Q91.5 29 98.5 29Q105.3 29 109.9 33.4Q114.5 37.8 114.5 44.8Q114.5 51.5 109.9 56.1Q105.3 60.8 98.5 60.8ZM266 0L266 -32.7L314 -32.7L314 0ZM314 0L314 -32.7Q316.8 -32.7 317.9 -28.2Q319 -23.7 319 -16.5Q319 -9 317.9 -4.5Q316.8 0 314 0ZM265.8 0Q265.5 -26.7 256.4 -47.6Q247.3 -68.5 230.1 -82.5Q213 -96.5 189 -102L195.5 -133.5Q225.8 -126.5 247.8 -108Q269.8 -89.5 281.9 -61.9Q294 -34.2 294.3 0ZM168.5 0L168.5 -32.7L287 -32.7L287 0ZM314 0L314 -32.7L327 -32.7Q337.5 -32.7 342.8 -34.4Q348 -36 349.8 -40.5Q351.5 -45 351.5 -53.5L351.5 -122.5L380 -122.5L380 -53.5Q380 -35.7 374.3 -23.9Q368.5 -12 356.9 -6Q345.3 0 327 0ZM404.5 0Q386.5 0 374.8 -6Q363 -12 357.3 -23.9Q351.5 -35.7 351.5 -53.5L380 -53.5Q380 -45 381.9 -40.5Q383.8 -36 389 -34.4Q394.3 -32.7 404.5 -32.7L414.5 -32.7L414.5 0ZM414.5 0L414.5 -32.7Q417.3 -32.7 418.4 -28.2Q419.5 -23.7 419.5 -16.5Q419.5 -9 418.4 -4.5Q417.3 0 414.5 0ZM314 0Q311.3 0 310.1 -4.5Q309 -9 309 -16.7Q309 -24 310.1 -28.4Q311.3 -32.7 314 -32.7ZM383.8 60.8Q377 60.8 372.5 56.1Q368 51.5 368 44.8Q368 37.8 372.5 33.4Q377 29 383.8 29Q390.8 29 395.3 33.4Q399.8 37.8 399.8 44.8Q399.8 51.5 395.3 56.1Q390.8 60.8 383.8 60.8ZM347 60.8Q340 60.8 335.5 56.1Q331 51.5 331 44.8Q331 37.8 335.5 33.4Q340 29 347 29Q353.8 29 358.4 33.4Q363 37.8 363 44.8Q363 51.5 358.4 56.1Q353.8 60.8 347 60.8ZM414.5 0L414.5 -32.7Q426.3 -32.7 434 -37.1Q441.8 -41.5 447.9 -49.4Q454 -57.2 460 -67.5Q466 -77.2 472.6 -87Q479.3 -96.7 487.4 -104.6Q495.5 -112.5 505.3 -117.4Q515 -122.2 527.5 -122.2Q541 -122.2 550.8 -116.6Q560.5 -111 566.6 -101.4Q572.8 -91.7 575.6 -79.7Q578.5 -67.7 578.5 -55Q578.5 -41.7 575 -25.6Q571.5 -9.5 563.8 4.3L538.3 -10.5Q544 -20.5 547 -31.9Q550 -43.2 550 -55Q550 -72.7 544.1 -81.2Q538.3 -89.7 527.5 -89.7Q520.5 -89.7 514 -86.1Q507.5 -82.5 500.5 -73.9Q493.5 -65.2 484.3 -50.2Q473.8 -33.2 463.9 -22Q454 -10.7 442.3 -5.4Q430.5 0 414.5 0ZM562.3 -28.2L563.8 4.3Q540.8 5.5 523.8 3.9Q506.8 2.3 494.1 -2.1Q481.5 -6.5 471.6 -13.2Q461.8 -20 453.3 -28.7L473.3 -50.5Q482.3 -41.2 494 -35.9Q505.8 -30.5 522.4 -28.7Q539 -27 562.3 -28.2ZM414.5 0Q411.8 0 410.6 -4.5Q409.5 -9 409.5 -16.7Q409.5 -24 410.6 -28.4Q411.8 -32.7 414.5 -32.7Z"/></symbol>
+    </svg>
+    <div id="loader" role="status" aria-label="جاري تحميل موقع رمشة ميديا">
+      <svg viewBox="0 0 262 64" aria-hidden="true">
+        <g class="mark">
+          <g transform="translate(206 4) scale(.875)">
+            <path class="ra" pathLength="100" d="M54 8V22A32 32 0 0 1 22 54H8" fill="none" stroke="#0B2A33" stroke-width="11" />
+            <g transform="translate(31.4 31.4) rotate(-45)">
+              <g class="pupil"><path transform="rotate(45) scale(1.02)" d="M-4.6 -9.1 7.6 -1.8a2.1 2.1 0 0 1 0 3.6L-4.6 9.1a2.1 2.1 0 0 1-3.2-1.8V-7.3a2.1 2.1 0 0 1 3.2-1.8Z" fill="#FF6B4A" /></g>
+              <g class="lid"><path d="M-22.2 -8.9A32 32 0 0 1 22.2 -8.9" fill="none" stroke="#12998E" stroke-width="7" stroke-linecap="round" /></g>
+            </g>
+          </g>
+        </g>
+        <g class="word" fill="#0B2A33">
+          <use href="#brand-word" x="90.7" y="12.7" width="105.3" height="44.7" />
+          <use href="#brand-sub" x="0" y="12.7" width="81.6" height="44.7" opacity=".62" />
+        </g>
+      </svg>
+    </div>
+    <div id="root"></div>
+    <noscript><p style="padding:2rem;text-align:center">يحتاج الموقع إلى تفعيل JavaScript في المتصفح.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

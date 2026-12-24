@@ -1,0 +1,19 @@
+{
+  "plugins": ["react", "typescript", "jsx-a11y", "import"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "react/exhaustive-deps": "error",
+    "react/rules-of-hooks": "error",
+    // These four serve the React Compiler, which this project does not use.
+    "react/set-state-in-effect": "off",
+    "react/purity": "off",
+    "react/refs": "off",
+    "react/exhaustive-effect-dependencies": "off",
+    // role="status" and role="group" are used on purpose: <output> and <fieldset> bring form meaning these spots don't have.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // The only iframe is a YouTube or Vimeo player on its own origin, which needs both permissions to run.
+    "react/iframe-missing-sandbox": "off"
+  }
+}

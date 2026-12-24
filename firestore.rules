@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // An admin is an account whose UID has a document in /admins.
+    // Those documents are created by hand in the Firebase console and nowhere else.
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /settings/site {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /packages/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /projects/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Images kept inside Firestore. Readable one at a time by id, never as a list.
+    match /media/{id} {
+      allow get: if true;
+      allow list, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('data:image/(webp|png|jpeg);base64,.*');
+    }
+
+    // Visitors may only drop a new order in. Reading and changing orders is for admins.
+    match /orders/{id} {
+      function text(value, max) {
+        return value is string && value.size() <= max;
+      }
+      function amount(value) {
+        return value is number && value >= 0 && value <= 10000000;
+      }
+      function texts(value, count, max) {
+        return value is list && value.size() <= count && (value.size() == 0 || value.join('').size() <= max);
+      }
+      function open() {
+        let site = /databases/$(database)/documents/settings/site;
+        return !exists(site) || get(site).data.get('acceptOrders', true) == true;
+      }
+      function validOrder(o) {
+        let fields = ['ref', 'kind', 'packageId', 'packageName', 'lines', 'total', 'priceFrom', 'currency', 'depositPercent',
+          'business', 'sector', 'goals', 'platforms', 'assets', 'description', 'links', 'deadline', 'answers',
+          'name', 'phone', 'email', 'city', 'channel', 'payMethod', 'status', 'payment', 'createdAt'];
+        return o.keys().hasOnly(fields) && o.keys().hasAll(fields)
+          && o.status == 'new' && o.payment == 'unpaid' && o.createdAt == request.time
+          && o.ref is string && o.ref.matches('RM-[A-Z0-9]{6}')
+          && o.kind in ['package', 'services', 'unsure']
+          && text(o.packageId, 60) && text(o.packageName, 120)
+          && texts(o.lines, 10, 3000) && amount(o.total) && o.priceFrom is bool
+          && text(o.currency, 12) && o.depositPercent is number && o.depositPercent >= 0 && o.depositPercent <= 100
+          && text(o.business, 120) && o.business.size() > 0 && text(o.sector, 80)
+          && texts(o.goals, 10, 1000) && texts(o.platforms, 10, 1000) && texts(o.assets, 10, 1000)
+          && text(o.description, 2000) && text(o.links, 1000)
+          && o.deadline is string && o.deadline.matches('([0-9]{4}-[0-9]{2}-[0-9]{2})?')
+          && texts(o.answers, 60, 40000)
+          && text(o.name, 80) && o.name.size() > 0
+          && o.phone is string && o.phone.matches('[0-9]{8,15}')
+          && text(o.email, 120) && text(o.city, 80) && text(o.channel, 60) && text(o.payMethod, 120);
+      }
+
+      allow create: if validOrder(request.resource.data) && open();
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'payment', 'agreedPrice', 'adminNote']);
+    }
+  }
+}
